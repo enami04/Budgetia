@@ -1,4 +1,4 @@
-package com.recurrenceService;
+package com.recurrence;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
