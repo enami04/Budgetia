@@ -4,8 +4,18 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.budgetia.transactionservice.dto.CreateTransactionRequest;
 import com.budgetia.transactionservice.model.Transaction;
 import com.budgetia.transactionservice.model.TransactionType;
 import com.budgetia.transactionservice.service.TransactionService;
@@ -22,10 +32,17 @@ public class TransactionController {
     }
 
     // CREATE
+    // @PostMapping
+    // public Transaction create(@RequestBody Transaction t) {
+    //     return service.create(t);
+    // }
+
+    //new create
     @PostMapping
-    public Transaction create(@RequestBody Transaction t) {
-        return service.create(t);
-    }
+public Transaction create(@RequestBody CreateTransactionRequest request) {
+    return service.create(request);
+}
+
 
     // READ (filter)
     // Exemple: /api/transactions?userId=U1&type=EXPENSE&from=2026-01-01&to=2026-01-31
