@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/auth")
@@ -23,7 +24,7 @@ public class AuthController {
     @Autowired
     private JwtUtil jwtUtil;
 
-    // ✅ Enregistrement d’un utilisateur
+    // ✅ Enregistrement manuel d’un utilisateur (optionnel)
     @PostMapping("/register")
     public ResponseEntity<User> register(@RequestBody User user) {
         return ResponseEntity.ok(authService.register(user));
@@ -37,7 +38,7 @@ public class AuthController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // ✅ Login : vérifie le token Firebase et génère un JWT
+    // ✅ Login : vérifie le token Firebase, crée l’utilisateur si nécessaire et génère un JWT
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> request) {
         String firebaseToken = request.get("firebaseToken");
@@ -45,6 +46,18 @@ public class AuthController {
         try {
             FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(firebaseToken);
             String uid = decodedToken.getUid();
+            String email = decodedToken.getEmail();
+
+            // Vérifier si l’utilisateur existe déjà en base
+            Optional<User> existingUser = authService.getByFirebaseUid(uid);
+
+            if (existingUser.isEmpty()) {
+                // Créer automatiquement l’utilisateur
+                User newUser = new User();
+                newUser.setFirebaseUid(uid);
+                newUser.setEmail(email);
+                authService.register(newUser);
+            }
 
             // Générer un JWT basé sur l’UID Firebase
             String jwt = jwtUtil.generateToken(uid);
