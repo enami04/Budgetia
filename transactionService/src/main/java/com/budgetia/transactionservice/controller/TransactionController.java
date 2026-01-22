@@ -22,7 +22,8 @@ import com.budgetia.transactionservice.service.TransactionService;
 
 @RestController
 @RequestMapping("/api/transactions")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:65185") // port Flutter Web
+// @CrossOrigin(origins = "*")
 public class TransactionController {
 
     private final TransactionService service;
