@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
-// import 'core/widgets/bottom_nav.dart';
-import 'package:frontend/core/widgets/bottom_nav.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart'; // ✅ IMPORTANT
+import 'login_page.dart';
+import 'register_page.dart';
 
-
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const BudgetiaApp());
 }
+
 
 class BudgetiaApp extends StatelessWidget {
   const BudgetiaApp({super.key});
@@ -13,20 +19,15 @@ class BudgetiaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Budgetia',
+      title: 'Budgetia Auth',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-        useMaterial3: true,
-      ),
-      home:  BottomNav(),
+      theme: ThemeData(primarySwatch: Colors.green),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => LoginPage(),
+        '/register': (context) => RegisterPage(),
+        // ⚠️ On enlève '/dashboard' ici car il a besoin du JWT
+      },
     );
   }
 }
-
-
-
-
-
-
-

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "632512699446",
+    "project_id": "budgetiaauth",
+    "storage_bucket": "budgetiaauth.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:632512699446:android:e5b1208d5830bc98f4cc97",
+        "android_client_info": {
+          "package_name": "com.example.frontend"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "632512699446-iojktrbkoqq0hn7pd52u4ip4m7vcrjj0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH-CxvEYmcbZgk_mtm0RzvvOVO2CLRykw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "632512699446-iojktrbkoqq0hn7pd52u4ip4m7vcrjj0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "632512699446-b5lkd75f5c11leops0jjqesm23crd297.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.frontend"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
