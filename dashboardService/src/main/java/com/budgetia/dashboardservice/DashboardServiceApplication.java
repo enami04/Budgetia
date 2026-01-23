@@ -1,13 +1,13 @@
-package com.recurrenceService;
+package com.budgetia.dashboardservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class RecurrenceServiceApplication {
+public class DashboardServiceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(RecurrenceServiceApplication.class, args);
+		SpringApplication.run(DashboardServiceApplication.class, args);
 	}
 
 }
