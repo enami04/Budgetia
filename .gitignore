@@ -1,0 +1,25 @@
+# IDE
+.idea/
+.vscode/
+.metals/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build / Java
+target/
+*.log
+
+# Archives
+*.zip
+
+# Node / Flutter
+node_modules/
+build/
+
+# Firebase / secrets
+firebase-key.json
+
+# IntelliJ / JVM crash
+hs_err_pid*.log
