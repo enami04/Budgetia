@@ -13,6 +13,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
+import org.springframework.http.HttpMethod;
 
 
 @Configuration
@@ -30,30 +31,16 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> {})
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/auth/register", "/auth/login").permitAll() // accessibles sans token
                 .anyRequest().authenticated() // tout le reste nécessite un JWT
+                // .anyRequest().permitAll() // ✅ OBLIGATOIRE EN MICROSERVICES
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
 
-    //403
-//     @Bean
-// public CorsConfigurationSource corsConfigurationSource() {
-//     CorsConfiguration config = new CorsConfiguration();
-//     // config.setAllowedOrigins(List.of("*"));
 
-//     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-//     config.setAllowedHeaders(List.of("*"));
-//     // config.setAllowCredentials(true);
-//     config.setAllowedOriginPatterns(List.of("*"));
-//     config.setAllowCredentials(true);
-
-
-//     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-//     source.registerCorsConfiguration("/**", config);
-//     return source;
-// }
 
 }

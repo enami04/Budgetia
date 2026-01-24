@@ -73,6 +73,8 @@ class AuthService {
         email: email, password: password);
     final idToken = await userCredential.user!.getIdToken();
 
+    print(idToken);
+
     await http.post(
       Uri.parse("http://localhost:8080/auth/register"),
       headers: {"Content-Type": "application/json"},
