@@ -21,8 +21,10 @@ public class TransactionService {
     private final TransactionRepository repo;
     private final RecurrenceClient recurrenceClient;
 
-    public TransactionService(TransactionRepository repo,
-                              RecurrenceClient recurrenceClient) {
+    public TransactionService(
+            TransactionRepository repo,
+            RecurrenceClient recurrenceClient
+    ) {
         this.repo = repo;
         this.recurrenceClient = recurrenceClient;
     }
@@ -79,14 +81,26 @@ public class TransactionService {
             LocalDate to
     ) {
         if (type != null && from != null && to != null) {
-            return repo.findByUserIdAndTypeAndDateBetween(userId, type, from, to);
+            return repo.findByUserIdAndTypeAndDateBetween(
+                    userId,
+                    type,
+                    from,
+                    to
+            );
         }
+
         if (from != null && to != null) {
-            return repo.findByUserIdAndDateBetween(userId, from, to);
+            return repo.findByUserIdAndDateBetween(
+                    userId,
+                    from,
+                    to
+            );
         }
+
         if (type != null) {
             return repo.findByUserIdAndType(userId, type);
         }
+
         return repo.findByUserId(userId);
     }
 
@@ -96,11 +110,19 @@ public class TransactionService {
     public Transaction getById(String id, String userId) {
         Transaction t = repo.findById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Transaction not found"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Transaction not found"
+                        )
+                );
 
         if (!t.getUserId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Access denied"
+            );
         }
+
         return t;
     }
 
@@ -108,12 +130,20 @@ public class TransactionService {
     // UPDATE (sécurisé)
     // =========================================================
     public Transaction update(String id, Transaction updated, String userId) {
+
         Transaction old = repo.findById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Transaction not found"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Transaction not found"
+                        )
+                );
 
         if (!old.getUserId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Access denied"
+            );
         }
 
         old.setType(updated.getType());
@@ -136,16 +166,29 @@ public class TransactionService {
     // DELETE (sécurisé)
     // =========================================================
     public void delete(String id, String userId) {
+
         Transaction t = repo.findById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "Transaction not found"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Transaction not found"
+                        )
+                );
 
         if (!t.getUserId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Access denied"
+            );
         }
 
         repo.deleteById(id);
     }
+
+    //imane ajoute pour backoffice (get all trnasac)
+public List<Transaction> getAllTransactionsAdmin() {
+    return repo.findAll();
+}
 }
 
 
@@ -156,7 +199,194 @@ public class TransactionService {
 
 
 
-// package com.budgetia.transactionservice.service;
+// package com.transactionservice.service;
+
+// import java.time.LocalDate;
+// import java.util.Date;
+// import java.util.List;
+
+// import org.springframework.http.HttpStatus;
+// import org.springframework.stereotype.Service;
+// import org.springframework.web.server.ResponseStatusException;
+
+// import com.transactionservice.client.RecurrenceClient;
+// import com.transactionservice.dto.CreateTransactionRequest;
+// import com.transactionservice.dto.RecurrenceCreatePayload;
+// import com.transactionservice.model.Transaction;
+// import com.transactionservice.model.TransactionType;
+// import com.transactionservice.repository.TransactionRepository;
+
+// @Service
+// public class TransactionService {
+
+//     private final TransactionRepository transactionRepository;
+//     private final RecurrenceClient recurrenceClient;
+
+//     public TransactionService(TransactionRepository transactionRepository,
+//                               RecurrenceClient recurrenceClient) {
+//         this.transactionRepository = transactionRepository;
+//         this.recurrenceClient = recurrenceClient;
+//     }
+
+//     // =========================================================
+//     // CREATE (userId imposé par JWT)
+//     // =========================================================
+//     public Transaction create(CreateTransactionRequest request, String userId) {
+
+//         String recurrenceId = null;
+
+//         // =========================
+//         // Gestion récurrence
+//         // =========================
+//         if (Boolean.TRUE.equals(request.getIsRecurrent())) {
+
+//             if (request.getRecurrence() == null) {
+//                 throw new ResponseStatusException(
+//                         HttpStatus.BAD_REQUEST,
+//                         "Recurrence data is required when isRecurrent=true"
+//                 );
+//             }
+
+//             RecurrenceCreatePayload payload = new RecurrenceCreatePayload();
+//             payload.userId = userId;
+//             payload.type = request.getType().name();
+//             payload.amount = request.getAmount();
+//             payload.category = request.getCategory();
+//             payload.frequency = request.getRecurrence().getFrequency().name();
+//             payload.startDate = request.getRecurrence().getStartDate();
+//             payload.endDate = request.getRecurrence().getEndDate();
+//             payload.occurrencesCount = request.getRecurrence().getOccurrencesCount();
+//             payload.dayOfMonth = request.getRecurrence().getDayOfMonth();
+//             payload.dayOfWeek = request.getRecurrence().getDayOfWeek() != null
+//                     ? request.getRecurrence().getDayOfWeek().name()
+//                     : null;
+
+//             recurrenceId = recurrenceClient.createRecurrence(payload);
+//         }
+
+//         // =========================
+//         // Création transaction
+//         // =========================
+//         Transaction transaction = new Transaction();
+//         transaction.setId(null);
+//         transaction.setUserId(userId); // 🔐 jamais depuis le client
+//         transaction.setType(request.getType());
+//         transaction.setAmount(request.getAmount());
+//         transaction.setDate(request.getDate());
+//         transaction.setCategory(request.getCategory());
+//         transaction.setDescription(request.getDescription());
+//         transaction.setIsRecurrent(Boolean.TRUE.equals(request.getIsRecurrent()));
+//         transaction.setRecurrenceId(recurrenceId);
+//         transaction.setCreatedAt(new Date());
+
+//         return transactionRepository.save(transaction);
+//     }
+
+//     // =========================================================
+//     // READ (FILTER)
+//     // =========================================================
+//     public List<Transaction> filter(
+//             String userId,
+//             TransactionType type,
+//             LocalDate from,
+//             LocalDate to
+//     ) {
+//         if (type != null && from != null && to != null) {
+//             return transactionRepository
+//                     .findByUserIdAndTypeAndDateBetween(userId, type, from, to);
+//         }
+
+//         if (from != null && to != null) {
+//             return transactionRepository
+//                     .findByUserIdAndDateBetween(userId, from, to);
+//         }
+
+//         if (type != null) {
+//             return transactionRepository
+//                     .findByUserIdAndType(userId, type);
+//         }
+
+//         return transactionRepository.findByUserId(userId);
+//     }
+
+//     // =========================================================
+//     // READ BY ID (sécurisé)
+//     // =========================================================
+//     public Transaction getById(String id, String userId) {
+//         Transaction transaction = transactionRepository.findById(id)
+//                 .orElseThrow(() -> new ResponseStatusException(
+//                         HttpStatus.NOT_FOUND,
+//                         "Transaction not found"
+//                 ));
+
+//         if (!transaction.getUserId().equals(userId)) {
+//             throw new ResponseStatusException(
+//                     HttpStatus.FORBIDDEN,
+//                     "Access denied"
+//             );
+//         }
+
+//         return transaction;
+//     }
+
+//     // =========================================================
+//     // UPDATE (sécurisé)
+//     // =========================================================
+//     public Transaction update(String id, Transaction updated, String userId) {
+
+//         Transaction existing = transactionRepository.findById(id)
+//                 .orElseThrow(() -> new ResponseStatusException(
+//                         HttpStatus.NOT_FOUND,
+//                         "Transaction not found"
+//                 ));
+
+//         if (!existing.getUserId().equals(userId)) {
+//             throw new ResponseStatusException(
+//                     HttpStatus.FORBIDDEN,
+//                     "Access denied"
+//             );
+//         }
+
+//         existing.setType(updated.getType());
+//         existing.setAmount(updated.getAmount());
+//         existing.setDate(updated.getDate());
+//         existing.setCategory(updated.getCategory());
+//         existing.setDescription(updated.getDescription());
+//         existing.setIsRecurrent(Boolean.TRUE.equals(updated.getIsRecurrent()));
+
+//         if (Boolean.TRUE.equals(updated.getIsRecurrent())) {
+//             existing.setRecurrenceId(updated.getRecurrenceId());
+//         } else {
+//             existing.setRecurrenceId(null);
+//         }
+
+//         return transactionRepository.save(existing);
+//     }
+
+//     // =========================================================
+//     // DELETE (sécurisé)
+//     // =========================================================
+//     public void delete(String id, String userId) {
+
+//         Transaction transaction = transactionRepository.findById(id)
+//                 .orElseThrow(() -> new ResponseStatusException(
+//                         HttpStatus.NOT_FOUND,
+//                         "Transaction not found"
+//                 ));
+
+//         if (!transaction.getUserId().equals(userId)) {
+//             throw new ResponseStatusException(
+//                     HttpStatus.FORBIDDEN,
+//                     "Access denied"
+//             );
+//         }
+
+//         transactionRepository.deleteById(id);
+//     }
+// }
+
+
+//  package com.budgetia.transactionservice.service;
 
 // import java.time.LocalDate;
 // import java.util.Date;
@@ -280,3 +510,4 @@ public class TransactionService {
 //     }
 // }
 
+// 

@@ -23,6 +23,9 @@ class TransactionModel {
     this.recurrenceId,
   });
 
+  bool get isExpense => type == TransactionType.EXPENSE;
+  bool get isIncome => type == TransactionType.INCOME;
+
   factory TransactionModel.fromJson(Map<String, dynamic> json) {
     return TransactionModel(
       id: json['id'] ?? json['_id'],

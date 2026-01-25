@@ -130,7 +130,9 @@
 //likhdm chaymae
 import 'package:flutter/material.dart';
 import 'auth_service.dart';
-import 'dashboard_page.dart';
+// import 'dashboard_page.dart';
+import 'features/dashboard/dashboard_page.dart';
+
 
 class LoginPage extends StatefulWidget {
   @override

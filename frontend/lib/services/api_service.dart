@@ -45,6 +45,18 @@ class ApiService {
       throw Exception("Erreur création transaction (${res.statusCode})");
     }
   }
+
+  //delete trx
+  static Future<void> deleteTransaction(String jwt, String id) async {
+  await http.delete(
+    Uri.parse("$baseUrl/api/transactions/$id"),
+    headers: {
+      "Authorization": "Bearer $jwt",
+      "Content-Type": "application/json",
+    },
+  );
+}
+
 }
 
 

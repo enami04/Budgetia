@@ -45,3 +45,9 @@ spring:
           uri: http://localhost:8082
           predicates:
             - Path=/api/recurrences/**
+        - id: dashboard-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/dashboard/**
+          filters:
+            - PreserveHostHeader
