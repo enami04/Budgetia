@@ -32,7 +32,7 @@ public class SecurityConfig {
             .cors(cors -> {})
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/auth/register", "/auth/login").permitAll() // accessibles sans token
+                .requestMatchers("/api/admin/users","/auth/register", "/auth/login").permitAll() // accessibles sans token
                 .anyRequest().authenticated() // tout le reste nécessite un JWT
                 // .anyRequest().permitAll() // ✅ OBLIGATOIRE EN MICROSERVICES
             )

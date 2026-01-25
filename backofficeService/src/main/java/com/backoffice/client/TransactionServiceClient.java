@@ -15,17 +15,24 @@ public class TransactionServiceClient {
         this.restTemplate = restTemplate;
     }
 
+
     public List<Map<String, Object>> getAllTransactions() {
         return restTemplate.getForObject(
-                "http://localhost:8082/api/transactions",
+                "http://localhost:8083/api/transactions/admin/all",
                 List.class
         );
     }
 
+
     public List<Map<String, Object>> getTransactionsByUser(String userId) {
         return restTemplate.getForObject(
-                "http://localhost:8082/api/transactions?userId=" + userId,
+                //"http://localhost:8083/api/transactions?userId=" + userId,
+                //"http://localhost:8083/api/transactions/user/" + userId,
+                "http://localhost:8083/api/transactions/admin/user/" + userId,
+
                 List.class
         );
     }
 }
+
+

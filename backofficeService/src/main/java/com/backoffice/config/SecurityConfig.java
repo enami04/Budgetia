@@ -103,7 +103,8 @@ public class SecurityConfig {
                     "/api/admin/auth/**",
                     "/h2-console/**"
                 ).permitAll()
-                .anyRequest().authenticated()
+//                .anyRequest().authenticated()
+                    .anyRequest().permitAll()
             )
 
             // API stateless

@@ -17,4 +17,6 @@ public interface TransactionRepository extends MongoRepository<Transaction, Stri
     List<Transaction> findByUserIdAndDateBetween(String userId, LocalDate from, LocalDate to);
 
     List<Transaction> findByUserIdAndTypeAndDateBetween(String userId, TransactionType type, LocalDate from, LocalDate to);
+
+    
 }

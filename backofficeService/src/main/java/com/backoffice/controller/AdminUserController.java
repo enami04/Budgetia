@@ -17,7 +17,7 @@ public class AdminUserController {
         this.service = service;
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public List<UserAdminDTO> getAllUsers() {
         return service.getAllUsers();
     }

@@ -31,7 +31,9 @@ public class TransactionController {
 
     private final TransactionService service;
 
-    public TransactionController(TransactionService service) {
+
+
+    public TransactionController(TransactionService service ) {
         this.service = service;
     }
 
@@ -103,6 +105,18 @@ public class TransactionController {
     public void delete(@PathVariable String id) {
         String userId = getAuthenticatedUserId();
         service.delete(id, userId);
+    }
+
+    //imane ajoute pour backoffice
+    @GetMapping("/admin/all")
+    public List<Transaction> getAllTransactionsAdmin() {
+        return service.getAllTransactionsAdmin(); // accès direct à toutes les transactions
+    }
+
+    //imane pour backoffice get user specific state
+    @GetMapping("/admin/user/{userId}")
+    public List<Transaction> getTransactionsByUserAdmin(@PathVariable String userId) {
+        return service.getTransactionsByUserAdmin(userId);
     }
 }
 

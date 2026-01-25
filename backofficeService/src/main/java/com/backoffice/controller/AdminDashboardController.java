@@ -1,5 +1,5 @@
 package com.backoffice.controller;
-
+//imane ajoute pour backoffice
 import com.backoffice.dto.GlobalDashboardDTO;
 import com.backoffice.service.AdminDashboardService;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +14,7 @@ public class AdminDashboardController {
         this.service = service;
     }
 
-    @GetMapping
+    @GetMapping("/global")
     public GlobalDashboardDTO getDashboard() {
         return service.getGlobalDashboard();
     }

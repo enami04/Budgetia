@@ -146,9 +146,18 @@ public class TransactionService {
 
         repo.deleteById(id);
     }
+
+    //imane ajoute pour backoffice (get all trnasac)
+    public List<Transaction> getAllTransactionsAdmin() {
+        return repo.findAll();
+    }
+
+    //imane to get specific user data in backoffice
+    public List<Transaction> getTransactionsByUserAdmin(String userId) {
+        return repo.findByUserId(userId);
+    }
+
 }
-
-
 
 
 

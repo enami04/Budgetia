@@ -10,6 +10,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.OffsetDateTime;
+
+
 
 @Service
 public class AdminUserService {
@@ -23,18 +29,46 @@ public class AdminUserService {
         this.transactionClient = transactionClient;
     }
 
+//    public List<UserAdminDTO> getAllUsers() {
+//
+//        List<Map<String, Object>> users = authClient.getAllUsers();
+//
+//        return users.stream()
+//                .map(u -> new UserAdminDTO(
+//                        u.get("_id").toString(),
+//                        u.get("email").toString(),
+//                        LocalDateTime.parse(u.get("createdAt").toString().substring(0, 19))
+//                ))
+//                .collect(Collectors.toList());
+//    }
+
+
     public List<UserAdminDTO> getAllUsers() {
 
         List<Map<String, Object>> users = authClient.getAllUsers();
 
         return users.stream()
-                .map(u -> new UserAdminDTO(
-                        u.get("_id").toString(),
-                        u.get("email").toString(),
-                        LocalDateTime.parse(u.get("createdAt").toString().substring(0, 19))
-                ))
+                .map(u -> {
+
+                    String id = (String) u.get("id");
+                    //String id = (String) u.get("firebaseUid");
+
+                    String email = (String) u.get("email");
+
+                    OffsetDateTime odt = OffsetDateTime.parse(
+                            u.get("createdAt").toString()
+                    );
+
+                    return new UserAdminDTO(
+                            id,
+                            email,
+                            odt.toLocalDateTime()
+                    );
+                })
                 .collect(Collectors.toList());
     }
+
+
 
     public UserStatsDTO getUserStats(String userId) {
 

@@ -17,7 +17,7 @@ public class AuthServiceClient {
 
     public List<Map<String, Object>> getAllUsers() {
         return restTemplate.getForObject(
-                "http://localhost:8081/api/users",
+                "http://localhost:8081/api/admin/users",
                 List.class
         );
     }
