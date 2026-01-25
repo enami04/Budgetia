@@ -19,8 +19,7 @@ export class UserListComponent implements OnInit {
   error = '';
   
   searchTerm = '';
-  startDate = '';
-  endDate = '';
+  filterDate = '';
 
   constructor(private userService: UserService) {}
 
@@ -48,20 +47,16 @@ export class UserListComponent implements OnInit {
       const matchesSearch = !this.searchTerm || 
         user.email.toLowerCase().includes(this.searchTerm.toLowerCase());
       
-      const userDate = new Date(user.createdAt);
-      const matchesStartDate = !this.startDate || 
-        userDate >= new Date(this.startDate);
-      const matchesEndDate = !this.endDate || 
-        userDate <= new Date(this.endDate);
+      const matchesDate = !this.filterDate || 
+        new Date(user.createdAt).toLocaleDateString('fr-CA') === this.filterDate;
       
-      return matchesSearch && matchesStartDate && matchesEndDate;
+      return matchesSearch && matchesDate;
     });
   }
 
   resetFilters(): void {
     this.searchTerm = '';
-    this.startDate = '';
-    this.endDate = '';
+    this.filterDate = '';
     this.filteredUsers = this.users;
   }
 
