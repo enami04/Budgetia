@@ -23,7 +23,7 @@ public class DataInit {
                 admin.setPassword(encoder.encode("admin"));
 
                 adminRepository.save(admin);
-                System.out.println("✅ Admin créé par défaut");
+                System.out.println(" Admin créé par défaut");
             }
         };
     }

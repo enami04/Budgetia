@@ -1,0 +1,89 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h1>Tableau de bord</h1>
+    <p>Vue d'ensemble de votre application</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="dashboard && !loading" class="stats-grid">
+    <div class="stat-card users">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Utilisateurs totaux</div>
+        <div class="stat-value">{{ formatNumber(dashboard.totalUsers) }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card income">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Revenus totaux</div>
+        <div class="stat-value">{{ formatCurrency(dashboard.totalIncome) }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card expense">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Dépenses totales</div>
+        <div class="stat-value">{{ formatCurrency(dashboard.totalExpense) }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card transactions">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <polyline points="19 12 12 19 5 12"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Transactions totales</div>
+        <div class="stat-value">{{ formatNumber(dashboard.totalTransactions) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="dashboard && !loading" class="summary-card">
+    <h2>Résumé financier</h2>
+    <div class="summary-content">
+      <div class="summary-item">
+        <span class="summary-label">Balance nette</span>
+        <span class="summary-value" [class.positive]="dashboard.totalIncome - dashboard.totalExpense > 0"
+                                      [class.negative]="dashboard.totalIncome - dashboard.totalExpense < 0">
+          {{ formatCurrency(dashboard.totalIncome - dashboard.totalExpense) }}
+        </span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Moyenne par transaction</span>
+        <span class="summary-value">
+          {{ formatCurrency((dashboard.totalIncome + dashboard.totalExpense) / dashboard.totalTransactions) }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<div class="user-detail">
+  <div class="page-header">
+    <div>
+      <a routerLink="/users" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Retour aux utilisateurs
+      </a>
+      <h1>Statistiques de l'utilisateur</h1>
+      <p class="user-id">ID: {{ userId }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="stats && !loading" class="stats-container">
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <polyline points="19 12 12 19 5 12"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Transactions totales</div>
+          <div class="stat-value">{{ formatNumber(totalTransactions) }}</div>
+          <div class="stat-detail">
+            {{ formatNumber(stats.incomeCount) }} revenus · 
+            {{ formatNumber(stats.expenseCount) }} dépenses
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card income">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Revenus totaux</div>
+          <div class="stat-value">{{ formatCurrency(stats.incomeTotal) }}</div>
+          <div class="stat-detail">
+            {{ formatNumber(stats.incomeCount) }} transaction(s)
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card expense">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="16 12 12 8 8 12"/>
+            <line x1="12" y1="16" x2="12" y2="8"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Dépenses totales</div>
+          <div class="stat-value">{{ formatCurrency(stats.expenseTotal) }}</div>
+          <div class="stat-detail">
+            {{ formatNumber(stats.expenseCount) }} transaction(s)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-card">
+        <h2>Résumé financier</h2>
+        <div class="balance-display">
+          <div class="balance-label">Balance nette</div>
+          <div class="balance-value" [class.positive]="balance > 0" [class.negative]="balance < 0">
+            {{ formatCurrency(balance) }}
+          </div>
+          <div class="balance-indicator">
+            <div class="progress-bar">
+              <div class="progress-fill" 
+                   [style.width.%]="(stats.incomeTotal / (stats.incomeTotal + stats.expenseTotal)) * 100">
+              </div>
+            </div>
+            <div class="progress-labels">
+              <span class="income-label">Revenus</span>
+              <span class="expense-label">Dépenses</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-details">
+          <div class="detail-item">
+            <span class="detail-label">Moyenne par revenu</span>
+            <span class="detail-value income-color">
+              {{ formatCurrency(stats.incomeCount > 0 ? stats.incomeTotal / stats.incomeCount : 0) }}
+            </span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Moyenne par dépense</span>
+            <span class="detail-value expense-color">
+              {{ formatCurrency(stats.expenseCount > 0 ? stats.expenseTotal / stats.expenseCount : 0) }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
